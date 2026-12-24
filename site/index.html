@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<script>/* На zazor.by адреса страниц обычные (/katalog), поэтому файлы сайта берём от корня */if(/^https?:$/.test(location.protocol)&&/(^|\.)zazor\.by$|^localhost$|^127\.0\.0\.1$/.test(location.hostname))document.write('<base href="/">')</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zazor: кузовные автозапчасти и оптика в Минске</title>
+<meta name="description" content="Новые кузовные автозапчасти и оптика для машин после аварии: капоты, бамперы, фары, крылья, решётки. Подбор по VIN, под заказ и у партнёров. Самовывоз в Минске, доставка по Беларуси.">
+<meta property="og:title" content="Zazor: кузовные автозапчасти и оптика в Минске">
+<meta property="og:description" content="Найдите запчасть по номеру или названию. Если её нет в Минске, подберём под заказ.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/fonts.css?v=202612241429">
+<link rel="stylesheet" href="/css/style.css?v=202612241429">
+</head>
+<body>
+<div class="demo">Тестовый режим: сайт в разработке, цены примерные</div>
+<header>
+  <div class="wrap top">
+    <!-- ЛОГОТИП: файлы в папке logo/ (шапка и подвал) -->
+    <a class="logo" href="/" aria-label="Zazor, на главную"><span class="brand"><picture><source srcset="/logo/zazor-logo-on-black.svg" media="(prefers-color-scheme: dark)"><img src="/logo/zazor-logo-blue.svg" alt="Zazor" width="165" height="28"></picture></span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="/katalog" data-nav="catalog" class="navcat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Каталог</a>
+    </nav>
+    <a href="/zayavka" class="btn sm" id="cartLink"><span class="full">Оставить заявку</span><span class="short">Заявка</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ГЛАВНАЯ -->
+<section id="v-home" class="wrap" hidden>
+  <div class="hero">
+    <div>
+      <h1>Найдите запчасть для&nbsp;своей машины</h1>
+      <form class="sbox" id="homeForm" role="search">
+        <label class="sr" for="homeQ">Поиск запчасти</label>
+        <input class="field" id="homeQ" type="search" placeholder="Введите, например: фара equinox" autocomplete="off">
+        <button class="btn" type="submit" aria-label="Найти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      </form>
+      <p class="hint">Можно ввести номер запчасти или название и модель машины</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="0" y="0" width="400" height="260" rx="24" stroke="none" style="fill:var(--tint)" />
+        <path d="M70 150 L95 92 Q102 78 120 76 L280 76 Q298 78 305 92 L330 150" stroke-width="5" style="stroke:var(--ink)" />
+        <path d="M108 96 L292 96 L312 146 L88 146 Z" stroke-width="3" style="stroke:var(--mut)" />
+        <path d="M52 150 Q50 140 62 140 L338 140 Q350 140 348 150 L352 200 Q352 212 340 212 L60 212 Q48 212 48 200 Z" stroke-width="5" style="fill:var(--bg);stroke:var(--ink)" />
+        <path d="M62 158 L118 156 L126 176 L68 180 Z" stroke-width="3" style="fill:var(--acc);stroke:var(--ink)" />
+        <path d="M338 158 L282 156 L274 176 L332 180 Z" stroke-width="3" stroke-dasharray="6 5" style="fill:var(--bg);stroke:var(--ink)" />
+        <rect x="150" y="158" width="100" height="28" rx="8" stroke-width="3" style="stroke:var(--ink)" />
+        <path d="M160 166 H240 M160 172 H240 M160 178 H240" stroke-width="2" style="stroke:var(--mut)" />
+        <path d="M60 212 L60 236 L96 236 L96 212 M304 212 L304 236 L340 236 L340 212" stroke-width="5" style="stroke:var(--ink)" />
+        <path d="M72 196 H130 M270 196 H328" stroke-width="3" style="stroke:var(--mut)" />
+        <text x="94" y="128" font-family="Manrope, sans-serif" font-size="13" font-weight="800" stroke="none" style="fill:var(--acc)">фара левая</text>
+        <path d="M100 134 L92 156" stroke-width="2" style="stroke:var(--acc)" />
+      </svg>
+    </div>
+  </div>
+
+
+  <div class="sec quiet">
+    <h3 class="qh">Или выберите марку</h3>
+    <div class="bgrid" id="brands"></div>
+  </div>
+
+  <div class="sec quiet">
+    <h3 class="qh">Как заказать</h3>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Найдите запчасть в каталоге</strong>или оставьте заявку на всё, что нужно</span></li>
+      <li><b>2</b><span><strong>Менеджер свяжется</strong>и назовёт цену и срок</span></li>
+      <li><b>3</b><span><strong>Оплатите и заберите</strong>в Минске или с доставкой по Беларуси</span></li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="manycard">
+      <h3>Нужно несколько запчастей?</h3>
+      <p>Пришлите список, фото или VIN. Менеджер ответит, что есть, сколько стоит и когда будет.</p>
+      <a class="btn" href="/zayavka">Оставить заявку</a>
+    </div>
+  </div>
+
+
+  <div class="sec">
+    <div class="why">
+      <h2>Zazor: кузовные автозапчасти и оптика в Минске</h2>
+      <p class="mut">Специализируемся на кузовных автозапчастях и оптике для машин, которые восстанавливают после аварии. Если нужной запчасти нет в наличии в Минске, подберём её под заказ или у партнёров по хорошей цене.</p>
+      <ul class="whygrid">
+        <li><b>Новые запчасти</b><span>Капоты, бамперы, фары, крылья, решётки радиатора. Без б/у.</span></li>
+        <li><b>Проверка по VIN</b><span>Менеджер до оплаты сверит, что запчасть подходит к вашей машине.</span></li>
+        <li><b>Найдём, чего нет в наличии</b><span>Под заказ или у партнёров, со сроком и ценой заранее.</span></li>
+        <li><b>Минск и вся Беларусь</b><span>Самовывоз в Минске или доставка по стране.</span></li>
+      </ul>
+      <a class="more" href="/o-kompanii">Подробнее о компании →</a>
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ: марки, модели, разделы -->
+<section id="v-catalog" class="wrap" hidden>
+  <div class="sbar">
+    <form class="sbox" id="catForm" role="search">
+      <label class="sr" for="catQ">Поиск по всему каталогу</label>
+      <input class="field" id="catQ" type="search" placeholder="Номер или название запчасти" autocomplete="off">
+      <button class="btn" type="submit" aria-label="Найти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </form>
+  </div>
+  <nav class="crumbs" id="crumbs" aria-label="Путь по каталогу"></nav>
+  <h2 id="catH">Каталог</h2>
+  <p class="mut" id="catSub"></p>
+  <div class="tiles" id="catTiles"></div>
+  <div class="chips secs" id="catSecs"></div>
+  <div id="catList" hidden>
+    <div class="filters">
+      <label class="sr" for="cYear">Год</label>
+      <select class="field" id="cYear"></select>
+      <label class="sr" for="cSide">Сторона</label>
+      <select class="field" id="cSide"><option value="">Любая сторона</option><option value="L">Левая сторона</option><option value="R">Правая сторона</option></select>
+      <label class="tog"><input type="checkbox" id="cToday"><span>В наличии в Минске</span></label>
+    </div>
+    <div class="rnote">
+      <span id="catNote"></span>
+      <label><span class="sr">Сортировка</span>
+        <select id="cSort"><option value="rel">По популярности</option><option value="cheap">Сначала дешевле</option><option value="dear">Сначала дороже</option></select>
+      </label>
+    </div>
+    <div class="grid" id="catResults"></div>
+    <div class="empty" id="catEmpty" hidden>
+      <h3>С такими условиями ничего нет</h3>
+      <p class="mut">Снимите фильтры или оставьте заявку: поищем у поставщиков.</p>
+      <div class="acts-row"><a class="btn" href="/zayavka">Оставить заявку</a><button class="btn line" type="button" id="cReset">Снять фильтры</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ВЫДАЧА -->
+<section id="v-search" class="wrap" hidden>
+  <div class="sbar">
+    <form class="sbox" id="searchForm" role="search">
+      <label class="sr" for="searchQ">Поиск запчасти</label>
+      <input class="field" id="searchQ" type="search" placeholder="Номер или название запчасти" autocomplete="off">
+      <button class="btn" type="submit" aria-label="Найти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+    </form>
+    <div class="filters" id="filters">
+      <label class="sr" for="fCar">Машина</label>
+      <select class="field" id="fCar"></select>
+      <label class="sr" for="fYear">Год</label>
+      <select class="field" id="fYear"></select>
+      <label class="sr" for="fKind">Запчасть</label>
+      <select class="field" id="fKind"></select>
+      <label class="sr" for="fSide">Сторона</label>
+      <select class="field" id="fSide"><option value="">Любая сторона</option><option value="L">Левая сторона</option><option value="R">Правая сторона</option></select>
+      <label class="tog"><input type="checkbox" id="fToday"><span>В наличии в Минске</span></label>
+    </div>
+  </div>
+  <div class="rnote">
+    <span id="rnote"></span>
+    <label><span class="sr">Сортировка</span>
+      <select id="fSort"><option value="rel">Сначала подходящие</option><option value="cheap">Сначала дешевле</option><option value="dear">Сначала дороже</option></select>
+    </label>
+  </div>
+  <div class="grid" id="results"></div>
+  <div class="empty" id="empty" hidden>
+    <h3 id="emptyH">Пока этого нет в каталоге</h3>
+    <p class="mut">Оставьте заявку: поищем у поставщиков и ответим, есть ли запчасть, сколько стоит и когда будет.</p>
+    <div class="acts-row"><button class="btn" type="button" id="askQ">Оставить заявку на эту запчасть</button>
+    <button class="btn line" type="button" id="resetF">Сбросить фильтры</button></div>
+  </div>
+</section>
+
+<!-- КАРТОЧКА -->
+<section id="v-product" class="wrap" hidden>
+  <button class="back" type="button" id="backBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Назад</button>
+  <div class="prod">
+    <div class="bigpic"><span id="pPic"></span></div>
+    <div>
+      <div class="kicker">Новый аналог · производство: Китай</div>
+      <h2 id="pTitle"></h2>
+      <div class="mut small" id="pSub"></div>
+      <div id="pFit"></div>
+      <div class="qty" id="pQty"></div>
+      <div class="price"><b id="pPrice"></b></div>
+      <div class="eta" id="pEta"></div>
+      <dl class="facts">
+        <div><dt>По каталогу</dt><dd id="pFits"></dd></div>
+        <div><dt>Проверка</dt><dd>Перед заказом менеджер проверит по VIN, что запчасть подходит</dd></div>
+        <div><dt>В комплекте</dt><dd id="pKit"></dd></div>
+        <div><dt>Получение</dt><dd>Самовывоз в Минске или доставка по Беларуси. Стоимость доставки назовёт менеджер</dd></div>
+        <div><dt>Возврат</dt><dd>Если запчасть не подошла, её можно вернуть. Условия назовёт менеджер при заказе</dd></div>
+      </dl>
+      <div class="acts" id="pActs"></div>
+    </div>
+  </div>
+  <div class="sec" id="pMoreBox">
+    <h3 id="pMoreH"></h3>
+    <div class="grid" id="pMore"></div>
+  </div>
+</section>
+
+<!-- ЗАЯВКА -->
+<section id="v-zayavka" class="wrap" hidden>
+  <form class="form" id="reqForm" novalidate>
+    <h2>Оставить заявку</h2>
+    <p class="mut" style="margin:0">Без регистрации. Можно на одну запчасть или сразу на весь список. Менеджер ответит, что есть, сколько стоит и когда будет.</p>
+    <label class="lab" for="rCar">Машина</label>
+    <input class="field" id="rCar" name="car" placeholder="Марка, модель, год. Например, Ford Escape 2021">
+    <label class="lab" for="rVin">VIN или ссылка на лот (Copart, IAAI)</label>
+    <input class="field" id="rVin" name="vin" placeholder="Необязательно, но ускорит расчёт">
+    <div class="lab">Запчасти</div>
+    <div class="rows" id="rRows"></div>
+    <p class="small mut" id="rSum" hidden></p>
+    <label class="sr" for="rList">Список запчастей</label>
+    <textarea class="field" id="rList" name="list" rows="4" placeholder="Вставьте список от мастера, по строке на запчасть:
+капот
+фара левая
+бампер передний"></textarea>
+    <label class="drop" for="rPhotos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="rPhotoLabel">Прикрепить фото повреждений</span></label>
+    <input class="sr" type="file" id="rPhotos" name="photos" accept="image/*" multiple>
+    <div class="thumbs" id="rThumbs"></div>
+    <label class="lab" for="rContact">Телефон или Telegram</label>
+    <input class="field" id="rContact" name="contact" placeholder="+375 … или @ник" autocomplete="tel">
+    <div class="err" id="rErr" hidden>Укажите телефон или Telegram, чтобы мы могли ответить</div>
+    <div class="lab">Как удобнее ответить</div>
+    <div class="radios">
+      <label><input type="radio" name="channel" id="chTg" value="telegram" checked> Telegram</label>
+      <label><input type="radio" name="channel" id="chCall" value="call"> Звонок</label>
+      <label><input type="radio" name="channel" id="chViber" value="viber"> Viber</label>
+    </div>
+    <label class="agree" id="rAgreeBox"><input type="checkbox" id="rAgree" name="agree" value="1" required><span>Я согласен(на) на обработку персональных данных на условиях <a href="/soglasie">Согласия</a> и <a href="/politika">Политики</a>, в том числе на передачу через Telegram или Viber, если выбран такой способ связи.</span></label>
+    <div class="err" id="rAgreeErr" hidden>Отметьте согласие, без него мы не можем принять заявку</div>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="rSite">Не заполняйте это поле</label><input type="text" id="rSite" name="company_site" tabindex="-1" autocomplete="off"></div>
+    <button class="btn lg wide" type="submit" id="rSend">Отправить заявку</button>
+  </form>
+</section>
+
+<!-- ЗАЯВКА ПРИНЯТА -->
+<section id="v-sent" class="wrap" hidden>
+  <div class="done">
+    <div class="ok"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Заявка <span id="sNum"></span> принята</h2>
+    <p class="mut">Менеджер свяжется с вами и скажет, что есть, сколько стоит и когда будет.</p>
+    <p class="small mut" id="sSum"></p>
+    <a class="btn" href="/">На главную</a>
+  </div>
+</section>
+
+<!-- РОССИЯ, B2B -->
+<section id="v-b2b" class="wrap" hidden>
+  <div class="soonpage">
+    <span class="badge">Скоро</span>
+    <h2 style="margin-top:10px">Опт и доставка в Россию</h2>
+    <p class="mut">Готовим отдельные условия для СТО, магазинов и покупателей из России: оптовые цены и заказ списком на несколько машин.</p>
+    <p class="mut">Оптовую заявку можно оставить уже сейчас.</p>
+    <a class="btn" href="/zayavka">Оставить заявку</a>
+  </div>
+</section>
+<!-- О КОМПАНИИ -->
+<section id="v-about" class="wrap" hidden>
+  <article class="doc about">
+    <p class="small mut"><a href="/">Главная</a> › О компании</p>
+    <h2>О компании Zazor</h2>
+    <p>Zazor — магазин новых кузовных запчастей и оптики в Минске. Специализируемся на запчастях для машин, которые восстанавливают после аварии: капоты, бамперы, фары, крылья, решётки радиатора, телевизоры (передние панели).</p>
+
+    <h3>Для кого мы работаем</h3>
+    <ul>
+      <li>Владельцы, которые восстанавливают свою машину после ДТП.</li>
+      <li>Те, кто пригоняет машины из США и других стран и готовит их к продаже.</li>
+      <li>СТО и кузовные мастерские, которым нужны запчасти под конкретный заказ.</li>
+    </ul>
+
+    <h3>Чего нет в Минске, найдём</h3>
+    <p>Часть запчастей есть в наличии в Минске, их можно забрать в день обращения. Если нужной запчасти нет, подберём её под заказ или у партнёров. Цену и срок назовём заранее, до оплаты.</p>
+
+    <h3>Как мы работаем</h3>
+    <ol>
+      <li>Вы находите запчасть в каталоге или присылаете заявку: список от мастера, фото повреждений, VIN или ссылку на лот аукциона.</li>
+      <li>Менеджер проверяет по VIN, что запчасть подходит, и называет цену и срок.</li>
+      <li>Вы оплачиваете и забираете запчасть в Минске или получаете доставкой по Беларуси.</li>
+    </ol>
+
+    <h3>Что важно знать</h3>
+    <ul>
+      <li>Продаём новые запчасти. Б/у не продаём.</li>
+      <li>Перед заказом сверяем запчасть по VIN.</li>
+      <li>Если запчасть не подошла, её можно вернуть. Условия менеджер называет при заказе.</li>
+      <li>Опт для СТО и магазинов и доставка в Россию появятся скоро.</li>
+    </ul>
+
+    <h3>Контакты</h3>
+    <p>Почта: <a href="mailto:zakaz@zazor.by">zakaz@zazor.by</a><br>Телефон: <span class="ph">[телефон]</span><br>Telegram: <span class="ph">[ник для клиентов]</span><br>Самовывоз: <span class="ph">[адрес в Минске]</span></p>
+
+    <div class="aboutcta">
+      <a class="btn" href="/katalog">Перейти в каталог</a>
+      <a class="btn line" href="/zayavka">Оставить заявку</a>
+    </div>
+  </article>
+</section>
+
+<!-- ПОЛИТИКА ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ -->
+<section id="v-privacy" class="wrap" hidden>
+  <article class="doc">
+    <p class="small mut"><a href="/">Главная</a> › Политика обработки персональных данных</p>
+    <h2>Политика обработки персональных данных</h2>
+    <p class="mut small">Редакция от <span class="ph">[дата публикации]</span></p>
+
+    <h3>1. Кто обрабатывает данные</h3>
+    <p>Оператор персональных данных: <span class="ph">[наименование организации или ФИО индивидуального предпринимателя]</span>, УНП <span class="ph">[УНП]</span>, адрес: <span class="ph">[юридический адрес]</span>.</p>
+    <p>Контакты по вопросам персональных данных: электронная почта <span class="ph">[адрес почты]</span>, телефон <span class="ph">[телефон]</span>. Ответственный за внутренний контроль за обработкой персональных данных: <span class="ph">[ФИО и должность]</span>.</p>
+    <p>Политика действует для сайта zazor.by и для общения с клиентами по заявкам с этого сайта. Она составлена по Закону Республики Беларусь от 7 мая 2021 г. № 99-З «О защите персональных данных».</p>
+
+    <h3>2. Какие данные мы получаем</h3>
+    <ul>
+      <li>Телефон или ник в Telegram и удобный способ связи: Telegram, звонок или Viber.</li>
+      <li>Сведения о машине: марка, модель, год, VIN или ссылка на лот аукциона.</li>
+      <li>Список запчастей, текст заявки и фото повреждений, если вы их приложили.</li>
+      <li>Технические данные, которые сервер хостинга записывает при каждом запросе к сайту: IP-адрес, время запроса, тип браузера.</li>
+    </ul>
+    <p>Мы не просим паспортные данные, адрес проживания, данные банковской карты и не обрабатываем специальные персональные данные.</p>
+    <p>Выбранные запчасти хранятся в памяти вашего браузера, на вашем устройстве. Нам они приходят только вместе с заявкой. Сервисов аналитики и рекламных счётчиков на сайте нет.</p>
+
+    <h3>3. Зачем мы их обрабатываем и на каком основании</h3>
+    <table class="dtab">
+      <thead><tr><th>Цель</th><th>Данные</th><th>Основание</th></tr></thead>
+      <tbody>
+        <tr><td>Принять заявку, подобрать запчасти, проверить их по VIN</td><td>Контакт, машина, VIN или лот, список, фото</td><td>Ваше согласие (ст. 5 Закона)</td></tr>
+        <tr><td>Связаться с вами по заявке, назвать цену и срок</td><td>Контакт, способ связи</td><td>Ваше согласие</td></tr>
+        <tr><td>Оформить и выполнить заказ: продажа, выдача, доставка, возврат</td><td>Контакт и данные заказа</td><td>Договор с вами (ст. 6 Закона)</td></tr>
+        <tr><td>Работа и защита сайта</td><td>Технические данные</td><td>Обеспечение работы сайта</td></tr>
+      </tbody>
+    </table>
+    <p>Рекламные рассылки мы не отправляем. Если когда-нибудь начнём, спросим отдельное согласие.</p>
+
+    <h3>4. Как мы обрабатываем данные</h3>
+    <p>Действия с данными: сбор, систематизация, хранение, изменение, использование, блокирование, удаление. Обработка смешанная: с помощью компьютеров и вручную.</p>
+    <p>Заявка с сайта приходит менеджеру на почту <span class="ph">[адрес почты]</span> и в Telegram. Копия заявки хранится на сервере хостинга в Беларуси.</p>
+    <p>Уполномоченное лицо, которое хранит данные по нашему поручению: хостинг-провайдер <span class="ph">[наименование хостинга, Республика Беларусь]</span>. Больше никому данные не передаём, кроме случаев, когда этого требует закон.</p>
+
+    <h3>5. Передача данных за границу</h3>
+    <p>Telegram и Viber — иностранные сервисы. Если вы выбрали ответ в Telegram или Viber, переписка проходит через их серверы за пределами Беларуси. Заявки также пересылаются менеджеру в Telegram. В этих странах может не обеспечиваться надлежащий уровень защиты персональных данных. Риски: ваши данные могут стать доступны иностранным организациям и органам, а добиться их удаления или исправления там может быть сложнее.</p>
+    <p>Такую передачу мы делаем только с вашего согласия, после того как сообщили об этих рисках (ст. 9 Закона). Если не хотите передачи за границу, выберите ответ звонком.</p>
+
+    <h3>6. Сколько храним</h3>
+    <ul>
+      <li>Заявки, по которым не было заказа: <span class="ph">[1 год]</span> с последнего обращения или до отзыва согласия, если вы отзовёте его раньше.</li>
+      <li>Данные заказов: столько, сколько требуют законы о бухгалтерском учёте и защите прав потребителей.</li>
+      <li>Технические журналы сервера: <span class="ph">[срок хранения журналов у хостинга]</span>.</li>
+    </ul>
+    <p>Когда срок истекает, данные удаляем.</p>
+
+    <h3>7. Как мы защищаем данные</h3>
+    <p>Сайт работает по защищённому соединению (HTTPS). Доступ к заявкам есть только у сотрудников, которые с ними работают. Назначен ответственный за внутренний контроль. Сотрудники ознакомлены с этой политикой и правилами работы с данными.</p>
+
+    <h3 id="rights">8. Ваши права</h3>
+    <ul>
+      <li>Узнать, обрабатываем ли мы ваши данные, какие, зачем и на каком основании. Ответим в течение 5 рабочих дней (ст. 11).</li>
+      <li>Исправить неполные, устаревшие или неточные данные. Срок 15 дней (ст. 11).</li>
+      <li>Узнать, кому передавались ваши данные за последний год. Бесплатно раз в год, срок 15 дней (ст. 12).</li>
+      <li>Потребовать прекратить обработку и удалить данные. Срок 15 дней (ст. 13).</li>
+      <li>Отозвать согласие в любой момент без объяснения причин. Обработку прекратим и данные удалим в течение 15 дней (ст. 10).</li>
+      <li>Обжаловать наши действия в Национальном центре защиты персональных данных, а его решение — в суде (ст. 15).</li>
+    </ul>
+
+    <h3>9. Как подать заявление</h3>
+    <p>Напишите на почту <span class="ph">[адрес почты]</span> заявление в виде электронного документа или отправьте письменное заявление по адресу <span class="ph">[почтовый адрес]</span>. По закону (ст. 14) в заявлении нужны: фамилия, имя, отчество (если есть), адрес места жительства или пребывания, дата рождения, суть требования, личная подпись или электронная цифровая подпись.</p>
+    <p>Согласие можно отозвать и так же, как вы его давали. Для этого достаточно написать на <span class="ph">[адрес почты]</span> с того же телефона или Telegram, который вы указали в заявке.</p>
+
+    <h3>10. Изменения политики</h3>
+    <p>Новая редакция начинает действовать с момента публикации на этой странице. Дата редакции указана вверху.</p>
+  </article>
+</section>
+
+<!-- СОГЛАСИЕ НА ОБРАБОТКУ -->
+<section id="v-consent" class="wrap" hidden>
+  <article class="doc">
+    <p class="small mut"><a href="/">Главная</a> › Согласие на обработку персональных данных</p>
+    <h2>Согласие на обработку персональных данных</h2>
+    <p>Отмечая галочку в форме заявки на сайте zazor.by и отправляя заявку, я свободно, однозначно и осознанно даю согласие на обработку моих персональных данных на условиях ниже.</p>
+    <dl class="dlist">
+      <div><dt>Оператор</dt><dd><span class="ph">[наименование или ФИО ИП]</span>, УНП <span class="ph">[УНП]</span>, <span class="ph">[адрес]</span></dd></div>
+      <div><dt>Цели</dt><dd>Принять и обработать заявку, подобрать запчасти и проверить их по VIN, связаться со мной, чтобы назвать наличие, цену и срок.</dd></div>
+      <div><dt>Данные</dt><dd>Телефон или ник в Telegram, способ связи, сведения о машине (марка, модель, год, VIN или ссылка на лот), список запчастей, текст заявки, фото.</dd></div>
+      <div><dt>Действия</dt><dd>Сбор, систематизация, хранение, изменение, использование, блокирование, удаление. Обработка с помощью компьютеров и вручную.</dd></div>
+      <div><dt>Кому поручена обработка</dt><dd>Хостинг-провайдер <span class="ph">[наименование, Республика Беларусь]</span>: хранит заявки на сервере.</dd></div>
+      <div><dt>Передача за границу</dt><dd>Заявка пересылается менеджеру в Telegram. Если я выбрал(а) ответ в Telegram или Viber, переписка идёт через их серверы за пределами Беларуси. Я проинформирован(а), что там может не обеспечиваться надлежащий уровень защиты данных: они могут стать доступны иностранным организациям и органам, а исправить или удалить их будет сложнее. Чтобы этого избежать, можно выбрать ответ звонком.</dd></div>
+      <div><dt>Срок</dt><dd><span class="ph">[1 год]</span> с моего последнего обращения или до отзыва согласия.</dd></div>
+    </dl>
+
+    <div class="rightsbox">
+      <h3>Ваши права и что будет при отказе</h3>
+      <p>Вы можете в любой момент узнать, какие данные мы храним, исправить их, узнать, кому они передавались, потребовать удалить их и отозвать согласие без объяснения причин. Порядок и сроки описаны в <a href="/politika">Политике обработки персональных данных</a>, раздел 8.</p>
+      <p>Если не дать согласие, мы не сможем принять заявку через сайт. Тогда свяжитесь с нами по телефону <span class="ph">[телефон]</span>: подберём запчасть и без заявки на сайте. Если отозвать согласие, мы удалим данные заявки в течение 15 дней. Обработка до отзыва остаётся законной.</p>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fabout">
+        <a class="logo flogo" href="/" aria-label="Zazor, на главную"><span class="brand"><img src="/logo/zazor-logo-on-black.svg" alt="Zazor" width="141" height="24"></span></a>
+        <p>Кузовные автозапчасти и оптика.<br>Самовывоз в Минске, доставка по Беларуси.</p>
+      </div>
+      <nav class="fcol" aria-label="Покупателям">
+        <h4>Покупателям</h4>
+        <a href="/katalog">Каталог</a>
+        <a href="/zayavka">Оставить заявку</a>
+        <a href="/o-kompanii">О компании</a>
+      </nav>
+      <nav class="fcol" aria-label="Для бизнеса">
+        <h4>Для бизнеса</h4>
+        <a href="/optom">Опт и Россия <span class="soon">скоро</span></a>
+      </nav>
+      <div class="fcol fcontacts">
+        <h4>Контакты</h4>
+        <a href="mailto:zakaz@zazor.by">zakaz@zazor.by</a>
+        <span>Телефон: <span class="ph">[телефон]</span></span>
+        <span>Telegram: <span class="ph">[ник для клиентов]</span></span>
+        <span>Самовывоз: <span class="ph">[адрес в Минске]</span></span>
+      </div>
+      <nav class="fcol fdocs" aria-label="Документы">
+        <h4>Документы</h4>
+        <a href="/politika">Политика обработки данных</a>
+        <a href="/soglasie">Согласие на обработку</a>
+      </nav>
+    </div>
+    <div class="fbottom">© 2026 Zazor</div>
+  </div>
+</footer>
+
+<script src="/js/send.js?v=202612241429"></script>
+<script src="/js/minisearch.js?v=202612241429"></script>
+<script src="/js/zazor-search.js?v=202612241429"></script>
+<script src="/js/app.js?v=202612241429"></script>
+</body>
+</html>

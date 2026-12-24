@@ -1,0 +1,62 @@
+# Zazor: настройки Apache. Тестовая версия.
+
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset utf-8
+
+# Тестовая версия: просим поисковики не индексировать (к открытию удалить)
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Закрываем служебные файлы
+<FilesMatch "^\.|\.(ini|log|md|txt\.bak|example\.php|sh|zip)$">
+  Require all denied
+</FilesMatch>
+<Files "robots.txt">
+  Require all granted
+</Files>
+<FilesMatch "^(config|config\.example)\.php$">
+  Require all denied
+</FilesMatch>
+
+# Адреса страниц без # (zazor.by/katalog, /zapchast/zz-1001, /o-kompanii):
+# всё, что не файл и не папка и без точки в имени, открывает index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^[^.]*$ /index.html [L]
+</IfModule>
+
+# Типы файлов
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+AddType application/json .json
+
+# Кэш: картинки и шрифты надолго, код и каталог коротко (чтобы правки сразу были видны)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType application/json "access plus 5 minutes"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# Сжатие
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Пароль на тестовую версию (по желанию). Проще включить через панель, см. инструкцию.
+# Если через файл: уберите # у четырёх строк ниже и создайте .htpasswd по инструкции.
+# AuthType Basic
+# AuthName "Zazor test"
+# AuthUserFile /var/www/ЛОГИН/data/www/zazor-private/.htpasswd
+# Require valid-user
