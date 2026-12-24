@@ -69,6 +69,8 @@ h3{font-size:17px;margin:0 0 8px;font-weight:800}
 textarea.field{height:auto;padding:12px 14px;resize:vertical;min-height:110px}
 select.field{padding:0 10px}
 .lab{display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+.labrow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.linkbtn{border:0;background:none;padding:0;padding:6px 0;color:var(--acc);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -157,6 +159,7 @@ dl.facts dt{font-size:13px;color:var(--mut)}
 dl.facts dd{margin:0;font-size:15px}
 .acts{display:grid;gap:8px;margin-top:18px}
 .acts .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.acts .share{justify-self:center}
 .fitwarn{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;background:var(--warn-bg);color:var(--warn)}
 .fitwarn.good{background:light-dark(#e7f6ec,#123222);color:light-dark(#0b5e2f,#8ff0b8)}
 .fitwarn button{border:0;background:none;padding:0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}

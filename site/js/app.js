@@ -316,6 +316,21 @@
     $('pRecent').innerHTML = list.slice(1).map((id) => cardHTML(byId(id))).join('');
     $('pRecentBox').hidden = list.length < 2;
   }
+  const SHARE_BTN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/></svg><span role="status">Поделиться</span>';
+  // Системное окно «Поделиться», а где его нет, копирование ссылки
+  async function shareProduct(btn) {
+    const i = byId($('pActs').dataset.id);
+    const url = new URL(toUrl('p-' + i.id), location.href).href;
+    if (navigator.share) {
+      try { await navigator.share({ title: title(i), url: url }); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; } // окно закрыли: молчим
+    }
+    try { await navigator.clipboard.writeText(url); }
+    catch (e) { window.prompt('Скопируйте ссылку', url); return; }
+    btn.querySelector('span').textContent = 'Ссылка скопирована';
+    clearTimeout(btn.timer);
+    btn.timer = setTimeout(() => { btn.querySelector('span').textContent = 'Поделиться'; }, 2000);
+  }
   function showProduct(id) {
     const i = byId(id);
     if (!i) { go('search', true); return; }
@@ -340,9 +355,21 @@
     $('pMore').innerHTML = more.map(cardHTML).join('');
     $('pMoreBox').hidden = !more.length;
     showRecent(i);
+    $('pActs').insertAdjacentHTML('beforeend', '<button class="btn line sm share" type="button" id="shareBtn">' + SHARE_BTN + '</button>');
     $('pActs').dataset.id = i.id;
   }
+  // Контакт из прошлой отправленной заявки: только телефон или ник и способ связи
+  const CHANNELS = ['telegram', 'call', 'viber'];
+  function fillContact() {
+    const saved = store.get('zz-contact', null);
+    const ok = !!(saved && typeof saved.contact === 'string' && saved.contact);
+    $('rForget').hidden = !ok;
+    if (!ok || $('rContact').value) return; // набранное сейчас не перезаписываем
+    $('rContact').value = saved.contact;
+    if (CHANNELS.indexOf(saved.channel) >= 0) $('reqForm').elements.channel.value = saved.channel;
+  }
   function showForm() {
+    fillContact();
     const rows = cart.map((c, k) => {
       const i = byId(c.id);
       if (!i) return '';
@@ -409,6 +436,8 @@
         setTimeout(() => { if (!$('rList').value) $('rList').value = i.name; }, 0);
         return;
       }
+      const share = e.target.closest('#shareBtn');
+      if (share) { shareProduct(share); return; }
       const rm = e.target.closest('[data-rm]');
       if (rm) { cart.splice(+rm.dataset.rm, 1); save(); showForm(); cartCount(); return; }
       if (e.target.closest('#addBtn') || e.target.closest('#vinBtn')) {
@@ -469,6 +498,11 @@
       $('rThumbs').innerHTML = '';
       f.slice(0, 8).forEach((file) => { const img = document.createElement('img'); img.alt = ''; img.src = URL.createObjectURL(file); $('rThumbs').appendChild(img); });
     });
+    $('rForget').addEventListener('click', () => {
+      try { localStorage.removeItem('zz-contact'); } catch (e) {}
+      $('rContact').value = ''; $('reqForm').elements.channel.value = 'telegram';
+      $('rForget').hidden = true; $('rContact').focus();
+    });
     $('rContact').addEventListener('input', () => { $('rErr').hidden = true; $('rContact').style.borderColor = ''; });
     $('rAgree').addEventListener('change', () => { $('rAgreeErr').hidden = true; $('rAgreeBox').classList.remove('bad'); });
     $('reqForm').addEventListener('submit', async (e) => {
@@ -485,6 +519,7 @@
         if (!r || !r.ok) throw new Error('fail');
         const lines = cart.length + ($('rList').value.trim() ? $('rList').value.trim().split(/\n+/).length : 0);
         lastSent = { number: r.number, text: 'Машина: ' + ($('rCar').value || 'не указана') + '. Строк в заявке: ' + lines + '. Фото: ' + ($('rPhotos').files || []).length + '.' };
+        store.set('zz-contact', { contact: contact, channel: fd.get('channel') });
         cart = []; save(); $('reqForm').reset(); $('rThumbs').innerHTML = ''; $('rPhotoLabel').textContent = 'Прикрепить фото повреждений';
         go('sent');
       } catch (err) {
