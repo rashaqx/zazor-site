@@ -485,3 +485,16 @@ footer .fbottom{border-top-color:#262b33;color:#7d8794}
 
 /* Узкий телефон: без значка в названии и плашке подбора, чтобы цена оставалась на первом экране */
 @media(max-width:380px){#pTitle .bi,.fitwarn .bi{display:none}}
+
+/* Компактный футер */
+footer{padding:20px 0 16px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer .ftop{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}
+footer .ftop p{margin:0;font-size:13px;color:#9aa3af}
+footer .flinks,footer .fcontacts,footer .fbottom{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+footer .flinks a,footer .fcontacts a,footer .fbottom a{color:#f1f3f5;font-weight:600;font-size:14px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+footer .fcontacts{font-size:13px}
+footer .fcontacts>span{color:#c9ced6;font-size:13px;min-height:28px;display:inline-flex;align-items:center;gap:4px}
+footer .fbottom{margin:0;padding-top:8px;border-top:1px solid #262b33;font-size:13px;color:#7d8794}
+footer .fbottom a{color:#9aa3af;font-weight:500;font-size:13px;min-height:28px}
+@media(min-width:900px){footer .wrap{display:grid;grid-template-columns:1fr auto;gap:8px 32px}footer .fbottom{grid-column:1/-1}}
