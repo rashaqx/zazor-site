@@ -307,6 +307,15 @@
     if (car && year) return '<div class="fitwarn good">По каталогу подходит к вашей машине: ' + withBrand(carText(car, year)) + picks + '</div>';
     return '<div class="fitbox"><b>Подойдёт ли к вашей машине?</b><span>' + (car ? 'Выберите год выпуска' : 'Выберите один раз, сайт запомнит') + '</span>' + picks + '</div>';
   }
+  // «Вы смотрели»: до 4 последних открытых запчастей, свежие первыми. Снятые из каталога пропускаем
+  function showRecent(i) {
+    const saved = store.get('zz-recent', []);
+    const others = (Array.isArray(saved) ? saved : []).filter((id) => id !== i.id && byId(id));
+    const list = [i.id].concat(others).slice(0, 4);
+    store.set('zz-recent', list);
+    $('pRecent').innerHTML = list.slice(1).map((id) => cardHTML(byId(id))).join('');
+    $('pRecentBox').hidden = list.length < 2;
+  }
   function showProduct(id) {
     const i = byId(id);
     if (!i) { go('search', true); return; }
@@ -330,6 +339,7 @@
     $('pMoreH').innerHTML = 'Ещё для ' + withBrand(i.car) + ' <a class="small" href="' + toUrl('m-' + slug(i.car)) + '" style="font-weight:600;margin-left:8px">Все запчасти модели</a>';
     $('pMore').innerHTML = more.map(cardHTML).join('');
     $('pMoreBox').hidden = !more.length;
+    showRecent(i);
     $('pActs').dataset.id = i.id;
   }
   function showForm() {

@@ -474,7 +474,7 @@ foreach ($photosIn as $p) {
 }
 
 if (!$items && $list === '' && !$photosOk) {
-    zz_fail('Добавьте хотя бы одну деталь, список или фото.');
+    zz_fail('Добавьте хотя бы одну запчасть, список или фото.');
 }
 
 // номер и копия заявки в закрытой папке
@@ -502,7 +502,7 @@ if ($vin !== '') {
 }
 if ($items) {
     $lines[] = '';
-    $lines[] = 'Детали с сайта:';
+    $lines[] = 'Запчасти с сайта:';
     foreach ($items as $k => $it) {
         $lines[] = ($k + 1) . '. ' . $it['code'] . ' ' . $it['name'] . ', ' . $it['qty'] . ($it['price'] !== null ? ', ~' . rtrim(rtrim(number_format($it['price'], 2, '.', ''), '0'), '.') . ' BYN' : '');
     }
