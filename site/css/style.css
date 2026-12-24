@@ -45,6 +45,13 @@ header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;
 .soon{font-size:12px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:6px;padding:2px 6px}
 @media(max-width:640px){.top{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:6px;row-gap:2px}.nav{order:3;width:100%;margin-left:-12px}.nav a{height:40px;font-size:14px}}
 
+/* Полоса «Ваша машина» */
+.mycar{background:var(--tint);border-bottom:1px solid var(--line);font-size:14px}
+.mycar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:12px;min-height:40px}
+.mycar-acts{display:inline-flex;align-items:center;gap:8px;color:var(--mut);margin-left:auto}
+.mycar button{border:0;background:none;padding:0;height:40px;color:var(--acc);font-weight:700}
+.mycar i{font-style:normal}
+
 /* Общие элементы */
 h1{font-size:clamp(28px,5vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
 h2{font-size:clamp(22px,3vw,28px);line-height:1.15;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
@@ -152,6 +159,12 @@ dl.facts dd{margin:0;font-size:15px}
 .acts .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fitwarn{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;background:var(--warn-bg);color:var(--warn)}
 .fitwarn.good{background:light-dark(#e7f6ec,#123222);color:light-dark(#0b5e2f,#8ff0b8)}
+.fitwarn button{border:0;background:none;padding:0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.fitbox{margin-top:12px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.fitbox b{display:block;font-size:15px}
+.fitbox span{display:block;color:var(--mut)}
+#pFit .carpick{margin-top:8px;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+#pFit .field{height:44px;color:var(--ink);font-weight:500}
 
 /* Заявка */
 .form{max-width:680px;margin:0 auto;padding:20px 0 40px}
@@ -423,3 +436,13 @@ footer .fbottom{border-top-color:#262b33;color:#7d8794}
 .aboutcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .aboutcta .btn{text-decoration:none}
 @media(max-width:520px){.aboutcta .btn{flex:1 1 100%}}
+
+/* Телефон: название, подбор и цена видны без прокрутки */
+@media(max-width:640px){
+  .prod{gap:10px}
+  .bigpic{height:64px;padding:8px;border-radius:12px}
+  .bigpic svg{width:77px;height:48px}
+  .qty,.price{margin-top:8px}
+  .mycar .wrap{padding-top:6px;min-height:0;line-height:1.35}
+  .mycar button{height:32px}
+}

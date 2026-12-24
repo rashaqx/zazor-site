@@ -13,8 +13,8 @@
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/fonts.css?v=202612241429">
-<link rel="stylesheet" href="/css/style.css?v=202612241429">
+<link rel="stylesheet" href="/css/fonts.css?v=202612241900">
+<link rel="stylesheet" href="/css/style.css?v=202612241900">
 </head>
 <body>
 <div class="demo">Тестовый режим: сайт в разработке, цены примерные</div>
@@ -28,6 +28,13 @@
     <a href="/zayavka" class="btn sm" id="cartLink"><span class="full">Оставить заявку</span><span class="short">Заявка</span></a>
   </div>
 </header>
+
+<div class="mycar" id="mycar" hidden>
+  <div class="wrap">
+    <span>Ваша машина: <b id="mycarName"></b></span>
+    <span class="mycar-acts"><button type="button" id="mycarEdit">Сменить</button><i aria-hidden="true">·</i><button type="button" id="mycarReset">Сбросить</button></span>
+  </div>
+</div>
 
 <main>
 <!-- ГЛАВНАЯ -->
@@ -131,7 +138,7 @@
     <div class="empty" id="catEmpty" hidden>
       <h3>С такими условиями ничего нет</h3>
       <p class="mut">Снимите фильтры или оставьте заявку: поищем у поставщиков.</p>
-      <div class="acts-row"><a class="btn" href="/zayavka">Оставить заявку</a><button class="btn line" type="button" id="cReset">Снять фильтры</button></div>
+      <div class="acts-row"><a class="btn" href="/zayavka" id="cAsk">Оставить заявку</a><button class="btn line" type="button" id="cReset">Снять фильтры</button></div>
     </div>
   </div>
 </section>
@@ -431,9 +438,9 @@
   </div>
 </footer>
 
-<script src="/js/send.js?v=202612241429"></script>
-<script src="/js/minisearch.js?v=202612241429"></script>
-<script src="/js/zazor-search.js?v=202612241429"></script>
-<script src="/js/app.js?v=202612241429"></script>
+<script src="/js/send.js?v=202612241900"></script>
+<script src="/js/minisearch.js?v=202612241900"></script>
+<script src="/js/zazor-search.js?v=202612241900"></script>
+<script src="/js/app.js?v=202612241900"></script>
 </body>
 </html>

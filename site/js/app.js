@@ -33,6 +33,19 @@
   let backTo = 'search';
   let searchScroll = 0;
   let lastSent = null;
+  // Машина покупателя: хранится отдельно от поиска и остаётся после закрытия вкладки
+  let my = store.get('zz-car', null);
+  const carText = (car, year) => car + (year ? ' ' + year : '');
+  let askCar = ''; // машина для поля заявки, когда её открывают из пустого результата или карточки
+  function setMy(car, year) {
+    my = car ? { car: car, year: year || '' } : null;
+    store.set('zz-car', my);
+    renderMy();
+  }
+  function renderMy() {
+    $('mycar').hidden = !my || cur === 'sent';
+    $('mycarName').textContent = my ? carText(my.car, my.year) : '';
+  }
 
   const nrm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е');
   const cmp = (s) => nrm(s).replace(/[^a-z0-9а-я]/g, '');
@@ -248,6 +261,22 @@
     save();
     if (PATHS && location.pathname === '/poisk') { const u = '/poisk' + (st.q.trim() ? '?q=' + encodeURIComponent(st.q.trim()) : ''); if (u !== location.pathname + location.search) history.replaceState(null, '', u); }
   }
+  // Блок подбора на карточке: два списка и ответ «подходит / не подходит»
+  function fitHTML(i) {
+    const car = my ? my.car : '';
+    const year = my ? my.year : '';
+    const cars = Object.keys(DB.cars).filter((c) => DB.cars[c].market === st.market).sort();
+    const ys = car ? DB.cars[car].years : null;
+    let yh = '<option value="">Год</option>';
+    if (ys) for (let y = ys[1]; y >= ys[0]; y--) yh += '<option' + (String(y) === String(year) ? ' selected' : '') + '>' + y + '</option>';
+    const picks = '<div class="carpick"><select class="field" id="pCar" aria-label="Машина"><option value="">Модель</option>' +
+      cars.map((c) => '<option' + (c === car ? ' selected' : '') + '>' + esc(c) + '</option>').join('') +
+      '</select><select class="field" id="pYear" aria-label="Год"' + (car ? '' : ' disabled') + '>' + yh + '</select></div>';
+    const wrong = car && (i.car !== car || (year && !(+year >= i.from && +year <= i.to)));
+    if (wrong) return '<div class="fitwarn">По каталогу не подходит к вашей машине: ' + esc(carText(car, year)) + '. <button type="button" data-ask>Оставить заявку</button>' + picks + '</div>';
+    if (car && year) return '<div class="fitwarn good">По каталогу подходит к вашей машине: ' + esc(carText(car, year)) + picks + '</div>';
+    return '<div class="fitbox"><b>Подойдёт ли к вашей машине?</b><span>' + (car ? 'Выберите год выпуска' : 'Выберите один раз, сайт запомнит') + '</span>' + picks + '</div>';
+  }
   function showProduct(id) {
     const i = byId(id);
     if (!i) { go('search', true); return; }
@@ -262,12 +291,7 @@
     $('pEta').className = 'eta' + (i.stock === 'today' ? ' today' : '');
     $('pFits').textContent = i.car + ' ' + i.from + '–' + i.to + ', американская версия';
     $('pKit').textContent = i.kit;
-    let fw = '';
-    if (st.car) {
-      const ok = i.car === st.car && (!st.year || (+st.year >= i.from && +st.year <= i.to));
-      fw = '<div class="fitwarn' + (ok ? ' good' : '') + '">' + (ok ? 'По каталогу подходит к вашей машине: ' : 'По каталогу не подходит к вашей машине: ') + esc(st.car + (st.year ? ' ' + st.year : '')) + '</div>';
-    }
-    $('pFit').innerHTML = fw;
+    $('pFit').innerHTML = fitHTML(i);
     const inCart = cart.some((c) => c.id === i.id);
     $('pActs').innerHTML = inCart
       ? '<div class="two"><a class="btn line" href="' + backTo + '">Ещё запчасть</a><a class="btn" href="#zayavka">Перейти к заявке · ' + cart.length + '</a></div>'
@@ -289,10 +313,12 @@
     const sum = cart.reduce((a, c) => { const i = byId(c.id); return a + (i ? (c.qty === 'pair' ? i.pair_price : i.price) : 0); }, 0);
     $('rSum').hidden = !cart.length;
     $('rSum').textContent = 'Выбранные запчасти: ' + sum + ' BYN. Остальное посчитает менеджер.';
-    if (!$('rCar').value) {
-      if (st.car) $('rCar').value = st.car + (st.year ? ' ' + st.year : '') + '';
-      else if (cart.length) { const i = byId(cart[0].id); if (i) $('rCar').value = i.car + ' ' + i.from + '–' + i.to; }
-    }
+    // Поле «Машина»: сначала та, с которой нажали кнопку заявки, потом запомненная. Введённое вручную не трогаем
+    const field = $('rCar');
+    const first = cart.length ? byId(cart[0].id) : null;
+    const auto = askCar || (my ? carText(my.car, my.year) : st.car ? carText(st.car, st.year) : first ? first.car + ' ' + first.from + '–' + first.to : '');
+    if (askCar || !field.value || field.value === field.dataset.auto) { field.value = auto; field.dataset.auto = auto; }
+    askCar = '';
   }
   function showSent() {
     $('sNum').textContent = lastSent ? lastSent.number : '';
@@ -321,6 +347,7 @@
     cur = v; curHash = h;
     setMeta(v, h);
     cartCount();
+    renderMy();
   }
   function goSearch() { if (cur === 'search') { showSearch(); window.scrollTo(0, 0); } else go('search'); }
 
@@ -335,6 +362,13 @@
       if (c) { st.car = c.dataset.car; st.year = ''; st.q = ''; st.kind = ''; goSearch(); return; }
       const q = e.target.closest('[data-q]');
       if (q) { qty = q.dataset.q; showProduct($('pActs').dataset.id); return; }
+      if (e.target.closest('[data-ask]')) {
+        const i = byId($('pActs').dataset.id);
+        askCar = carText(my.car, my.year);
+        go('zayavka');
+        setTimeout(() => { if (!$('rList').value) $('rList').value = i.name; }, 0);
+        return;
+      }
       const rm = e.target.closest('[data-rm]');
       if (rm) { cart.splice(+rm.dataset.rm, 1); save(); showForm(); cartCount(); return; }
       if (e.target.closest('#addBtn') || e.target.closest('#vinBtn')) {
@@ -349,14 +383,33 @@
     $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('searchQ').value.trim() && !st.car && !st.kind) { go('catalog', true); return; } st.q = $('searchQ').value; showSearch(); $('searchQ').blur(); });
     let t;
     $('searchQ').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { st.q = $('searchQ').value; showSearch(); }, 250); });
-    $('fCar').addEventListener('change', () => { st.car = $('fCar').value; st.year = ''; showSearch(); });
-    $('fYear').addEventListener('change', () => { st.year = $('fYear').value; showSearch(); });
+    // «Любая машина» снимает только фильтр: запомненную машину стирает кнопка «Сбросить»
+    $('fCar').addEventListener('change', () => { st.car = $('fCar').value; st.year = my && my.car === st.car ? my.year : ''; if (st.car) setMy(st.car, st.year); showSearch(); });
+    $('fYear').addEventListener('change', () => { st.year = $('fYear').value; if (st.car) setMy(st.car, st.year); showSearch(); });
+    $('pFit').addEventListener('change', (e) => {
+      const id = e.target.id;
+      if (id === 'pCar') setMy($('pCar').value, '');
+      else if (id === 'pYear') setMy(my.car, $('pYear').value);
+      else return;
+      showProduct($('pActs').dataset.id);
+      $(id).focus({ preventScroll: true });
+    });
+    $('mycarEdit').addEventListener('click', () => { Object.assign(st, { q: '', kind: '', side: '', today: false, car: my.car, year: my.year }); goSearch(); });
+    $('mycarReset').addEventListener('click', () => {
+      setMy('');
+      st.car = ''; st.year = ''; save();
+      if ($('rCar').value === $('rCar').dataset.auto) $('rCar').value = '';
+      if (cur === 'search') showSearch();
+      if (cur === 'product') showProduct($('pActs').dataset.id);
+      if (cur === 'zayavka') showForm();
+    });
     $('fKind').addEventListener('change', () => { st.kind = $('fKind').value; showSearch(); });
     $('fSide').addEventListener('change', () => { st.side = $('fSide').value; showSearch(); });
     $('fToday').addEventListener('change', () => { st.today = $('fToday').checked; showSearch(); });
     $('fSort').addEventListener('change', () => { st.sort = $('fSort').value; showSearch(); });
     $('resetF').addEventListener('click', () => { Object.assign(st, { q: '', car: '', year: '', kind: '', side: '', today: false }); showSearch(); });
-    $('askQ').addEventListener('click', () => { const q = st.q; go('zayavka'); setTimeout(() => { if (q && !$('rList').value) $('rList').value = q; }, 0); });
+    $('cAsk').addEventListener('click', () => { askCar = carText(cst.car, cst.year || (my && my.car === cst.car ? my.year : '')); });
+    $('askQ').addEventListener('click', () => { const q = st.q; askCar = st.car ? carText(st.car, st.year) : my ? carText(my.car, my.year) : ''; go('zayavka'); setTimeout(() => { if (q && !$('rList').value) $('rList').value = q; }, 0); });
     $('backBtn').addEventListener('click', () => { go(backTo); });
     $('rPhotos').addEventListener('change', () => {
       const f = Array.from($('rPhotos').files || []);
@@ -405,8 +458,9 @@
     }
   }
 
-  fetch('data/catalog.json?v=202612241429').then((r) => r.json()).then((d) => {
+  fetch('data/catalog.json?v=202612241900').then((r) => r.json()).then((d) => {
     DB = d;
+    if (my && !DB.cars[my.car]) my = null;
     renderMarket();
     fixLinks();
     bind();
