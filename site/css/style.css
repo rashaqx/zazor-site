@@ -159,7 +159,14 @@ dl.facts dt{font-size:13px;color:var(--mut)}
 dl.facts dd{margin:0;font-size:15px}
 .acts{display:grid;gap:8px;margin-top:18px}
 .acts .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.acts .share{justify-self:center}
+/* Название и круглая кнопка «Поделиться» в одной строке */
+.ptitle{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.ptitle h2{flex:1}
+.sharebox{position:relative;flex:none}
+.sharebtn{width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.sharebtn:hover{border-color:var(--acc)}
+.sharetip{position:absolute;top:calc(100% + 6px);right:0;z-index:2;white-space:nowrap;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px;pointer-events:none}
+.sharetip:empty{padding:0}
 .fitwarn{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;background:var(--warn-bg);color:var(--warn)}
 .fitwarn.good{background:light-dark(#e7f6ec,#123222);color:light-dark(#0b5e2f,#8ff0b8)}
 .fitwarn button{border:0;background:none;padding:0;color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
@@ -460,6 +467,7 @@ footer .fbottom{border-top-color:#262b33;color:#7d8794}
   .bigpic{height:64px;padding:8px;border-radius:12px}
   .bigpic svg{width:77px;height:48px}
   .qty,.price{margin-top:8px}
+  #pTitle{font-size:20px}
   .mycar .wrap{padding-top:6px;min-height:0;line-height:1.35}
   .mycar button{height:32px}
 }

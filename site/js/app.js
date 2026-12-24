@@ -316,9 +316,9 @@
     $('pRecent').innerHTML = list.slice(1).map((id) => cardHTML(byId(id))).join('');
     $('pRecentBox').hidden = list.length < 2;
   }
-  const SHARE_BTN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M6 12H5v8h14v-8h-1"/></svg><span role="status">Поделиться</span>';
   // Системное окно «Поделиться», а где его нет, копирование ссылки
-  async function shareProduct(btn) {
+  let tipTimer = 0;
+  async function shareProduct() {
     const i = byId($('pActs').dataset.id);
     const url = new URL(toUrl('p-' + i.id), location.href).href;
     if (navigator.share) {
@@ -327,9 +327,9 @@
     }
     try { await navigator.clipboard.writeText(url); }
     catch (e) { window.prompt('Скопируйте ссылку', url); return; }
-    btn.querySelector('span').textContent = 'Ссылка скопирована';
-    clearTimeout(btn.timer);
-    btn.timer = setTimeout(() => { btn.querySelector('span').textContent = 'Поделиться'; }, 2000);
+    $('shareTip').textContent = 'Ссылка скопирована';
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => { $('shareTip').textContent = ''; }, 2000);
   }
   function showProduct(id) {
     const i = byId(id);
@@ -355,7 +355,7 @@
     $('pMore').innerHTML = more.map(cardHTML).join('');
     $('pMoreBox').hidden = !more.length;
     showRecent(i);
-    $('pActs').insertAdjacentHTML('beforeend', '<button class="btn line sm share" type="button" id="shareBtn">' + SHARE_BTN + '</button>');
+    $('shareTip').textContent = '';
     $('pActs').dataset.id = i.id;
   }
   // Контакт из прошлой отправленной заявки: только телефон или ник и способ связи
@@ -436,8 +436,7 @@
         setTimeout(() => { if (!$('rList').value) $('rList').value = i.name; }, 0);
         return;
       }
-      const share = e.target.closest('#shareBtn');
-      if (share) { shareProduct(share); return; }
+      if (e.target.closest('#shareBtn')) { shareProduct(); return; }
       const rm = e.target.closest('[data-rm]');
       if (rm) { cart.splice(+rm.dataset.rm, 1); save(); showForm(); cartCount(); return; }
       if (e.target.closest('#addBtn') || e.target.closest('#vinBtn')) {
