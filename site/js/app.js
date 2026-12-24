@@ -294,7 +294,7 @@
     $('pFit').innerHTML = fitHTML(i);
     const inCart = cart.some((c) => c.id === i.id);
     $('pActs').innerHTML = inCart
-      ? '<div class="two"><a class="btn line" href="' + backTo + '">Ещё запчасть</a><a class="btn" href="#zayavka">Перейти к заявке · ' + cart.length + '</a></div>'
+      ? '<div class="two"><a class="btn line" href="' + toUrl(backTo) + '">Ещё запчасть</a><a class="btn" href="' + toUrl('zayavka') + '">Перейти к заявке · ' + cart.length + '</a></div>'
       : '<button class="btn lg wide" type="button" id="addBtn">Добавить в заявку</button><button class="btn line wide" type="button" id="vinBtn">Отправить VIN на проверку</button>';
     const more = DB.items.filter((x) => x.car === i.car && x.id !== i.id);
     $('pMoreH').innerHTML = 'Ещё для ' + esc(i.car) + ' <a class="small" href="' + toUrl('m-' + slug(i.car)) + '" style="font-weight:600;margin-left:8px">Все запчасти модели</a>';
@@ -458,7 +458,7 @@
     }
   }
 
-  fetch('data/catalog.json?v=202612241900').then((r) => r.json()).then((d) => {
+  fetch('data/catalog.json?v=202612241910').then((r) => r.json()).then((d) => {
     DB = d;
     if (my && !DB.cars[my.car]) my = null;
     renderMarket();
