@@ -8,6 +8,14 @@
     set(k, v, ses) { try { (ses ? sessionStorage : localStorage).setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
 
+  // Значки марок лежат в logo/brands/. Чтобы добавить или заменить значок, достаточно этого списка и файла
+  const BRAND_ICONS = ['chevrolet', 'ford', 'mazda', 'honda', 'nissan', 'hyundai'];
+  // Единственное место, где собирается значок. Нет значка: пустая строка
+  const brandIcon = (name) => BRAND_ICONS.indexOf(String(name).toLowerCase()) < 0 ? '' : '<img class="bi" src="/logo/brands/' + String(name).toLowerCase() + '.svg" alt="" width="24" height="24">';
+  // Текст со значком перед названием марки; значок и название не разрываются переносом
+  const BRAND_RE = new RegExp('\\b(' + BRAND_ICONS.join('|') + ')\\b', 'gi');
+  const withBrand = (text) => esc(text).replace(BRAND_RE, (name) => '<span class="nw">' + brandIcon(name) + name + '</span>');
+
   // Картинки-схемы запчастей (пока нет фото)
   const ICON = {
     'Фара': '<path d="M6 32C6 16 20 8 40 8l18 2-4 22z"/><circle cx="24" cy="20" r="6"/><path d="M36 16h14M36 22h12"/>',
@@ -44,7 +52,7 @@
   }
   function renderMy() {
     $('mycar').hidden = !my || cur === 'sent';
-    $('mycarName').textContent = my ? carText(my.car, my.year) : '';
+    $('mycarName').innerHTML = my ? withBrand(carText(my.car, my.year)) : '';
   }
 
   const nrm = (s) => String(s || '').toLowerCase().replace(/ё/g, 'е');
@@ -88,7 +96,7 @@
   function save() { store.set('zz-search', st, true); store.set('zz-cart', cart); }
   function cardHTML(i) {
     const today = i.stock === 'today';
-    return '<a class="item" href="' + toUrl('p-' + i.id) + '"><span class="pic">' + icon(i.kind) + '</span><span style="flex:1"><span class="t">' + esc(title(i)) +
+    return '<a class="item" href="' + toUrl('p-' + i.id) + '"><span class="pic">' + icon(i.kind) + '</span><span style="flex:1"><span class="t">' + withBrand(title(i)) +
       '</span><span class="f" style="display:block">' + esc(fit(i)) + '</span><span class="pr"><b>' + i.price + ' BYN</b><span class="eta' + (today ? ' today' : '') + '">' +
       esc(DB.stock_labels[i.stock]) + '</span></span><span class="f" style="display:block">' + (i.pair_price ? 'За одну · есть пара' : 'За штуку') + ' · код ' + esc(i.code) + '</span></span></a>';
   }
@@ -180,7 +188,7 @@
   }
   const carBySlug = (x) => Object.keys(DB.cars).find((c) => slug(c) === x);
   const brandBySlug = (x) => brands().map((b) => b.name).find((b) => slug(b) === x);
-  const crumbs = (list) => list.map((c, k) => k === list.length - 1 ? '<span aria-current="page">' + esc(c[0]) + '</span>' : '<a href="' + c[1] + '">' + esc(c[0]) + '</a><i>›</i>').join('');
+  const crumbs = (list) => list.map((c, k) => k === list.length - 1 ? '<span aria-current="page">' + withBrand(c[0]) + '</span>' : '<a href="' + c[1] + '">' + withBrand(c[0]) + '</a><i>›</i>').join('');
   function showCatalog(h) {
     $('catQ').value = '';
     $('catList').hidden = true; $('catSecs').innerHTML = ''; $('catTiles').innerHTML = '';
@@ -188,7 +196,7 @@
       const b = brandBySlug(h.slice(2));
       if (!b) { go('catalog', true); return; }
       $('crumbs').innerHTML = crumbs([['Каталог', toUrl('catalog')], [b]]);
-      $('catH').textContent = b;
+      $('catH').innerHTML = withBrand(b);
       $('catSub').textContent = 'Выберите модель';
       $('catTiles').innerHTML = carsOf(b).map((c) => '<a class="tile" href="' + toUrl('m-' + slug(c.car)) + '"><span><b>' + esc(modelOf(c.car)) + '</b><small><span class="nw">' + c.from + '–' + c.to + '<i class="dot"> ·</i></span> <span class="nw">' + plural(c.n, 'запчасть', 'запчасти', 'запчастей') + '</span></small></span>' + ARROW + '</a>').join('');
       return;
@@ -204,7 +212,7 @@
       const cr = [['Каталог', toUrl('catalog')], [b, toUrl('b-' + slug(b))], [modelOf(car), toUrl('m-' + slug(car))]];
       if (kind) cr.push([KIND_NAME[kind]]); else cr[2] = [modelOf(car)];
       $('crumbs').innerHTML = crumbs(cr);
-      $('catH').textContent = kind ? KIND_NAME[kind] + ' для ' + car : car;
+      $('catH').innerHTML = withBrand(kind ? KIND_NAME[kind] + ' для ' + car : car);
       const ys = [Math.min.apply(null, all.map((i) => i.from)), Math.max.apply(null, all.map((i) => i.to))];
       $('catSub').textContent = ys[0] + '–' + ys[1] + ' · ' + plural(all.length, 'запчасть', 'запчасти', 'запчастей') + ' в каталоге';
       const kinds = KIND_LIST.map((k) => k[0]).filter((k) => all.some((i) => i.kind === k));
@@ -228,7 +236,7 @@
     $('crumbs').innerHTML = '';
     $('catH').textContent = 'Каталог';
     $('catSub').textContent = 'Выберите марку машины или найдите запчасть строкой поиска';
-    $('catTiles').innerHTML = brands().map((b) => '<a class="tile" href="' + toUrl('b-' + slug(b.name)) + '"><span><b>' + esc(b.name) + '</b><small><span class="nw">' + plural(b.cars.size, 'модель', 'модели', 'моделей') + '<i class="dot"> ·</i></span> <span class="nw">' + plural(b.n, 'запчасть', 'запчасти', 'запчастей') + '</span></small></span>' + ARROW + '</a>').join('');
+    $('catTiles').innerHTML = brands().map((b) => '<a class="tile" href="' + toUrl('b-' + slug(b.name)) + '"><span><b>' + brandIcon(b.name) + esc(b.name) + '</b><small><span class="nw">' + plural(b.cars.size, 'модель', 'модели', 'моделей') + '<i class="dot"> ·</i></span> <span class="nw">' + plural(b.n, 'запчасть', 'запчасти', 'запчастей') + '</span></small></span>' + ARROW + '</a>').join('');
   }
 
   // ---------- экраны ----------
@@ -253,9 +261,6 @@
     fillByCar(my ? brandOf(my.car) : '', my ? my.car : '', my ? my.year : '');
     openByCar(!!my);
   }
-  // Значки марок лежат в logo/brands/. Марки без значка показываем только названием
-  const BRAND_ICONS = ['chevrolet', 'ford', 'mazda', 'honda', 'nissan', 'hyundai'];
-  const brandIcon = (name) => BRAND_ICONS.indexOf(slug(name)) < 0 ? '' : '<img src="/logo/brands/' + slug(name) + '.svg" alt="" width="24" height="24">';
   function showHome() {
     showByCar();
     $('homeQ').value = st.q;
@@ -298,15 +303,15 @@
       cars.map((c) => '<option' + (c === car ? ' selected' : '') + '>' + esc(c) + '</option>').join('') +
       '</select><select class="field" id="pYear" aria-label="Год"' + (car ? '' : ' disabled') + '>' + yh + '</select></div>';
     const wrong = car && (i.car !== car || (year && !(+year >= i.from && +year <= i.to)));
-    if (wrong) return '<div class="fitwarn">По каталогу не подходит к вашей машине: ' + esc(carText(car, year)) + '. <button type="button" data-ask>Оставить заявку</button>' + picks + '</div>';
-    if (car && year) return '<div class="fitwarn good">По каталогу подходит к вашей машине: ' + esc(carText(car, year)) + picks + '</div>';
+    if (wrong) return '<div class="fitwarn">По каталогу не подходит к вашей машине: ' + withBrand(carText(car, year)) + '. <button type="button" data-ask>Оставить заявку</button>' + picks + '</div>';
+    if (car && year) return '<div class="fitwarn good">По каталогу подходит к вашей машине: ' + withBrand(carText(car, year)) + picks + '</div>';
     return '<div class="fitbox"><b>Подойдёт ли к вашей машине?</b><span>' + (car ? 'Выберите год выпуска' : 'Выберите один раз, сайт запомнит') + '</span>' + picks + '</div>';
   }
   function showProduct(id) {
     const i = byId(id);
     if (!i) { go('search', true); return; }
     $('pPic').innerHTML = icon(i.kind);
-    $('pTitle').textContent = title(i);
+    $('pTitle').innerHTML = withBrand(title(i));
     $('pSub').textContent = fit(i) + ' · код ' + i.code;
     if (!i.pair_price && qty === 'pair') qty = 'one';
     $('pQty').innerHTML = i.pair_price ? '<button type="button" data-q="one" aria-pressed="' + (qty === 'one') + '"><small>Одна</small><b>' + i.price + ' BYN</b></button><button type="button" data-q="pair" aria-pressed="' + (qty === 'pair') + '"><small>Пара, левая и правая</small><b>' + i.pair_price + ' BYN</b></button>' : '';
@@ -314,7 +319,7 @@
     $('pPrice').textContent = (qty === 'pair' ? i.pair_price : i.price) + ' BYN';
     $('pEta').textContent = DB.stock_labels[i.stock];
     $('pEta').className = 'eta' + (i.stock === 'today' ? ' today' : '');
-    $('pFits').textContent = i.car + ' ' + i.from + '–' + i.to + ', американская версия';
+    $('pFits').innerHTML = withBrand(i.car + ' ' + i.from + '–' + i.to + ', американская версия');
     $('pKit').textContent = i.kit;
     $('pFit').innerHTML = fitHTML(i);
     const inCart = cart.some((c) => c.id === i.id);
@@ -322,7 +327,7 @@
       ? '<div class="two"><a class="btn line" href="' + toUrl(backTo) + '">Ещё запчасть</a><a class="btn" href="' + toUrl('zayavka') + '">Перейти к заявке · ' + cart.length + '</a></div>'
       : '<button class="btn lg wide" type="button" id="addBtn">Добавить в заявку</button><button class="btn line wide" type="button" id="vinBtn">Отправить VIN на проверку</button>';
     const more = DB.items.filter((x) => x.car === i.car && x.id !== i.id);
-    $('pMoreH').innerHTML = 'Ещё для ' + esc(i.car) + ' <a class="small" href="' + toUrl('m-' + slug(i.car)) + '" style="font-weight:600;margin-left:8px">Все запчасти модели</a>';
+    $('pMoreH').innerHTML = 'Ещё для ' + withBrand(i.car) + ' <a class="small" href="' + toUrl('m-' + slug(i.car)) + '" style="font-weight:600;margin-left:8px">Все запчасти модели</a>';
     $('pMore').innerHTML = more.map(cardHTML).join('');
     $('pMoreBox').hidden = !more.length;
     $('pActs').dataset.id = i.id;
@@ -332,7 +337,7 @@
       const i = byId(c.id);
       if (!i) return '';
       const p = c.qty === 'pair' ? i.pair_price : i.price;
-      return '<div class="row"><div><b>' + esc(title(i)) + '</b><small>' + (c.qty === 'pair' ? 'Пара' : '1 шт') + ' · ' + p + ' BYN · код ' + esc(i.code) + '</small></div><button class="x" type="button" data-rm="' + k + '" aria-label="Убрать строку"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+      return '<div class="row"><div><b>' + withBrand(title(i)) + '</b><small>' + (c.qty === 'pair' ? 'Пара' : '1 шт') + ' · ' + p + ' BYN · код ' + esc(i.code) + '</small></div><button class="x" type="button" data-rm="' + k + '" aria-label="Убрать строку"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
     }).join('');
     $('rRows').innerHTML = rows;
     const sum = cart.reduce((a, c) => { const i = byId(c.id); return a + (i ? (c.qty === 'pair' ? i.pair_price : i.price) : 0); }, 0);

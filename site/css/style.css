@@ -323,8 +323,12 @@ a.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color
 .bchip:active{background:var(--tint)}
 .bchip.all{background:transparent;border:1.5px solid var(--line);color:var(--acc)}
 .bchip{gap:6px;white-space:nowrap}
-.bchip img{flex:none;width:24px;height:24px}
-@media(prefers-color-scheme:dark){.bchip img{filter:invert(.93)}}
+/* Значок марки: в тексте по высоте букв, в плитках 24, в заголовке каталога 32 */
+.bi{display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.22em}
+.bchip .bi{flex:none;width:24px;height:24px;margin:0}
+.tile .bi{width:24px;height:24px;margin:-2px 8px -2px 0;vertical-align:top}
+#catH .bi{width:32px;height:32px;margin:-4px 8px -4px 0;vertical-align:-7px}
+@media(prefers-color-scheme:dark){.bi{filter:invert(.93)}}
 .many{margin:14px 0 0;font-size:15px;color:var(--mut)}
 .b2bline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 8px;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .b2bline:hover{text-decoration:none}
@@ -459,3 +463,6 @@ footer .fbottom{border-top-color:#262b33;color:#7d8794}
 
 /* Узкий телефон: марки со значком в две колонки */
 @media(max-width:359px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Узкий телефон: без значка в названии и плашке подбора, чтобы цена оставалась на первом экране */
+@media(max-width:380px){#pTitle .bi,.fitwarn .bi{display:none}}
