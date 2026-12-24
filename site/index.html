@@ -64,6 +64,7 @@
         <select class="field" id="hBrand" aria-label="Марка"></select>
         <select class="field" id="hModel" aria-label="Модель"></select>
         <select class="field" id="hYear" aria-label="Год"></select>
+        <select class="field" id="hKind" aria-label="Запчасть"></select>
         <button class="btn line" type="submit">Показать запчасти</button>
         <p class="err" id="hErr" role="alert" hidden>Выберите марку и модель</p>
       </form>
@@ -73,6 +74,14 @@
     </div>
   </div>
 
+
+  <div class="sec quiet">
+    <div class="sechead">
+      <h3 class="qh">Виды запчастей</h3>
+      <a class="more" href="/katalog">Все запчасти</a>
+    </div>
+    <div class="kinds" id="kinds"></div>
+  </div>
 
   <div class="sec quiet">
     <h3 class="qh">Популярные марки</h3>

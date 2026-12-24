@@ -30,6 +30,8 @@
   const icon = (k) => '<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[k] || ICON['Капот']) + '</svg>';
 
   const KIND_LIST = [['Фара', 'Фары'], ['Капот', 'Капоты'], ['Бампер', 'Бамперы'], ['Крыло', 'Крылья'], ['Решётка', 'Решётки'], ['Телевизор', 'Телевизоры'], ['Охлаждение', 'Охлаждение'], ['Прочее', 'Прочее']];
+  // На главной сначала эти виды и в этом порядке, затем остальные
+  const MAIN_KINDS = ['Капот', 'Бампер', 'Крыло', 'Фара'];
   const SPEED = { today: 0, '7-10': 1, '14-20': 2 };
 
   let DB = null;
@@ -253,12 +255,19 @@
     $('hYear').disabled = !car;
     $('hErr').hidden = true;
   }
+  // Виды запчастей, которые есть в каталоге: сначала основные, затем остальные в порядке KIND_LIST
+  function homeKinds() {
+    const has = KIND_LIST.filter((k) => DB.items.some((i) => i.kind === k[0] && i.market === st.market));
+    const pos = (k) => { const n = MAIN_KINDS.indexOf(k[0]); return n < 0 ? MAIN_KINDS.length : n; };
+    return has.sort((a, b) => pos(a) - pos(b));
+  }
   function openByCar(open) {
     $('byCar').hidden = !open;
     $('byCarBtn').setAttribute('aria-expanded', open);
   }
   function showByCar() {
     fillByCar(my ? brandOf(my.car) : '', my ? my.car : '', my ? my.year : '');
+    $('hKind').innerHTML = opt('', 'Любая запчасть', '') + homeKinds().map((k) => opt(k[0], k[1], '')).join('');
     openByCar(!!my);
   }
   function showHome() {
@@ -268,6 +277,7 @@
     const pop = (DB.popular || []).filter((c) => DB.cars[c] && DB.cars[c].market === st.market);
     const list = pop.length ? pop : Object.keys(DB.cars).filter((c) => DB.cars[c].market === st.market);
     if ($('models')) $('models').innerHTML = list.map((c) => '<a class="chip" href="' + toUrl('m-' + slug(c)) + '"><small>' + esc(brandOf(c)) + '</small>' + esc(modelOf(c)) + '</a>').join('');
+    $('kinds').innerHTML = homeKinds().filter((k) => MAIN_KINDS.indexOf(k[0]) >= 0).map((k) => '<button class="kind" type="button" data-kind="' + esc(k[0]) + '">' + icon(k[0]) + '<span>' + esc(k[1]) + '</span></button>').join('');
     $('brands').innerHTML = brands().map((b) => '<a class="bchip" href="' + toUrl('b-' + slug(b.name)) + '">' + brandIcon(b.name) + esc(b.name) + '</a>').join('') + '<a class="bchip all" href="' + toUrl('catalog') + '">Все марки</a>';
   }
   function showSearch() {
@@ -424,7 +434,7 @@
       const m = e.target.closest('[data-m]');
       if (m) { st.market = m.dataset.m; if (st.car && DB.cars[st.car].market !== st.market) { st.car = ''; st.year = ''; } renderMarket(); if (cur === 'search') showSearch(); if (cur === 'home') showHome(); save(); return; }
       const k = e.target.closest('[data-kind]');
-      if (k) { Object.assign(st, { kind: k.dataset.kind, q: '', car: '', year: '', side: '', today: false }); goSearch(); return; }
+      if (k) { Object.assign(st, { kind: k.dataset.kind, q: '', car: my ? my.car : '', year: my ? my.year : '', side: '', today: false }); goSearch(); return; }
       const c = e.target.closest('[data-car]');
       if (c) { st.car = c.dataset.car; st.year = ''; st.q = ''; st.kind = ''; goSearch(); return; }
       const q = e.target.closest('[data-q]');
@@ -450,13 +460,16 @@
     $('homeForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('homeQ').value.trim()) { go('catalog', true); return; } Object.assign(st, { q: $('homeQ').value, kind: '', car: '', year: '', side: '', today: false }); goSearch(); });
     $('byCarBtn').addEventListener('click', () => { openByCar($('byCar').hidden); });
     $('hBrand').addEventListener('change', () => { fillByCar($('hBrand').value, '', ''); });
+    $('hKind').addEventListener('change', () => { $('hErr').hidden = true; });
     $('hModel').addEventListener('change', () => { fillByCar($('hBrand').value, $('hModel').value, ''); });
     $('byCar').addEventListener('submit', (e) => {
       e.preventDefault();
       const car = $('hModel').value;
-      if (!car) { $('hErr').hidden = false; $($('hBrand').value ? 'hModel' : 'hBrand').focus(); return; }
-      setMy(car, $('hYear').value);
-      Object.assign(st, { q: '', kind: '', side: '', today: false, car: car, year: $('hYear').value });
+      const kind = $('hKind').value;
+      if (!car && !kind) { $('hErr').hidden = false; $($('hBrand').value ? 'hModel' : 'hBrand').focus(); return; }
+      const year = car ? $('hYear').value : '';
+      if (car) setMy(car, year);
+      Object.assign(st, { q: '', kind: kind, side: '', today: false, car: car, year: year });
       goSearch();
     });
     $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('searchQ').value.trim() && !st.car && !st.kind) { go('catalog', true); return; } st.q = $('searchQ').value; showSearch(); $('searchQ').blur(); });
