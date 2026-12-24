@@ -322,6 +322,9 @@ a.chip{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color
 .bchip:hover{text-decoration:none;background:var(--tint);color:var(--acc)}
 .bchip:active{background:var(--tint)}
 .bchip.all{background:transparent;border:1.5px solid var(--line);color:var(--acc)}
+.bchip{gap:6px;white-space:nowrap}
+.bchip img{flex:none;width:24px;height:24px}
+@media(prefers-color-scheme:dark){.bchip img{filter:invert(.93)}}
 .many{margin:14px 0 0;font-size:15px;color:var(--mut)}
 .b2bline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 8px;padding:16px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
 .b2bline:hover{text-decoration:none}
@@ -453,3 +456,6 @@ footer .fbottom{border-top-color:#262b33;color:#7d8794}
   .mycar .wrap{padding-top:6px;min-height:0;line-height:1.35}
   .mycar button{height:32px}
 }
+
+/* Узкий телефон: марки со значком в две колонки */
+@media(max-width:359px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

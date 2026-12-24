@@ -253,6 +253,9 @@
     fillByCar(my ? brandOf(my.car) : '', my ? my.car : '', my ? my.year : '');
     openByCar(!!my);
   }
+  // Значки марок лежат в logo/brands/. Марки без значка показываем только названием
+  const BRAND_ICONS = ['chevrolet', 'ford', 'mazda', 'honda', 'nissan', 'hyundai'];
+  const brandIcon = (name) => BRAND_ICONS.indexOf(slug(name)) < 0 ? '' : '<img src="/logo/brands/' + slug(name) + '.svg" alt="" width="24" height="24">';
   function showHome() {
     showByCar();
     $('homeQ').value = st.q;
@@ -260,7 +263,7 @@
     const pop = (DB.popular || []).filter((c) => DB.cars[c] && DB.cars[c].market === st.market);
     const list = pop.length ? pop : Object.keys(DB.cars).filter((c) => DB.cars[c].market === st.market);
     if ($('models')) $('models').innerHTML = list.map((c) => '<a class="chip" href="' + toUrl('m-' + slug(c)) + '"><small>' + esc(brandOf(c)) + '</small>' + esc(modelOf(c)) + '</a>').join('');
-    $('brands').innerHTML = brands().map((b) => '<a class="bchip" href="' + toUrl('b-' + slug(b.name)) + '">' + esc(b.name) + '</a>').join('') + '<a class="bchip all" href="' + toUrl('catalog') + '">Все марки</a>';
+    $('brands').innerHTML = brands().map((b) => '<a class="bchip" href="' + toUrl('b-' + slug(b.name)) + '">' + brandIcon(b.name) + esc(b.name) + '</a>').join('') + '<a class="bchip all" href="' + toUrl('catalog') + '">Все марки</a>';
   }
   function showSearch() {
     $('searchQ').value = st.q;
