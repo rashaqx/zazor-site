@@ -1,0 +1,33 @@
+name: Выгрузка сайта на хостинг
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Подготовка файлов
+        run: |
+          cp -r site dist
+          mv dist/htaccess.txt dist/.htaccess
+          mv dist/user.ini dist/.user.ini
+          V=$(date +%Y%m%d%H%M)
+          sed -i -E "s/\?v=[0-9]+/?v=$V/g" dist/index.html dist/js/app.js
+
+      - name: Выгрузка по FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ secrets.FTP_PROTOCOL }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          local-dir: ./dist/
+          exclude: |
+            **/config.php
