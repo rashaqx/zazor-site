@@ -388,6 +388,13 @@ footer{padding:28px 0 20px}
 .hero .sbox .field{font-size:16px}
 .hero .sbox .field::placeholder{font-size:15px;color:var(--mut);opacity:.85}
 .hint{margin:10px 2px 0;font-size:13px;line-height:1.4;color:var(--mut)}
+/* Подбор по автомобилю под поиском */
+.btn.bycar-toggle{margin-top:12px;font-size:14px;height:40px}
+.bycar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:8px;margin-top:8px}
+.bycar .field{height:48px;font-size:15px}
+.bycar .btn{padding:0 14px;font-size:15px}
+.bycar .err{grid-column:1/-1;margin:0}
+@media(max-width:640px){.bycar{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
   .hero{padding:28px 0 0}
   .hero h1{font-size:24px;margin-bottom:22px}

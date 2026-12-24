@@ -48,6 +48,14 @@
         <button class="btn" type="submit" aria-label="Найти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       </form>
       <p class="hint">Можно ввести номер запчасти или название и модель машины</p>
+      <button class="btn line sm bycar-toggle" type="button" id="byCarBtn" aria-expanded="false" aria-controls="byCar">Подбор по автомобилю</button>
+      <form class="bycar" id="byCar" hidden novalidate>
+        <select class="field" id="hBrand" aria-label="Марка"></select>
+        <select class="field" id="hModel" aria-label="Модель"></select>
+        <select class="field" id="hYear" aria-label="Год"></select>
+        <button class="btn line" type="submit">Показать запчасти</button>
+        <p class="err" id="hErr" role="alert" hidden>Выберите марку и модель</p>
+      </form>
     </div>
     <div class="art" aria-hidden="true">
       <svg viewBox="0 0 400 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -69,7 +77,7 @@
 
 
   <div class="sec quiet">
-    <h3 class="qh">Или выберите марку</h3>
+    <h3 class="qh">Популярные марки</h3>
     <div class="bgrid" id="brands"></div>
   </div>
 

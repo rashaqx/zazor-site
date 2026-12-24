@@ -232,7 +232,29 @@
   }
 
   // ---------- экраны ----------
+  // Подбор по автомобилю на главной: марка → модель → год
+  const opt = (value, text, cur) => '<option value="' + esc(value) + '"' + (String(value) === String(cur) ? ' selected' : '') + '>' + esc(text) + '</option>';
+  function fillByCar(brand, car, year) {
+    const models = brand ? carsOf(brand).map((c) => c.car).filter((c) => DB.cars[c] && DB.cars[c].market === st.market).sort() : [];
+    $('hBrand').innerHTML = opt('', 'Марка', brand) + brands().map((b) => b.name).sort().map((b) => opt(b, b, brand)).join('');
+    $('hModel').innerHTML = opt('', 'Модель', car) + models.map((c) => opt(c, modelOf(c), car)).join('');
+    $('hModel').disabled = !brand;
+    let yh = opt('', 'Любой год', year);
+    if (car) for (let y = DB.cars[car].years[1]; y >= DB.cars[car].years[0]; y--) yh += opt(y, y, year);
+    $('hYear').innerHTML = yh;
+    $('hYear').disabled = !car;
+    $('hErr').hidden = true;
+  }
+  function openByCar(open) {
+    $('byCar').hidden = !open;
+    $('byCarBtn').setAttribute('aria-expanded', open);
+  }
+  function showByCar() {
+    fillByCar(my ? brandOf(my.car) : '', my ? my.car : '', my ? my.year : '');
+    openByCar(!!my);
+  }
   function showHome() {
+    showByCar();
     $('homeQ').value = st.q;
     if ($('cats')) $('cats').innerHTML = KIND_LIST.map((k) => '<button class="chip" type="button" data-kind="' + esc(k[0]) + '">' + esc(k[1]) + '</button>').join('');
     const pop = (DB.popular || []).filter((c) => DB.cars[c] && DB.cars[c].market === st.market);
@@ -380,6 +402,17 @@
       }
     });
     $('homeForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('homeQ').value.trim()) { go('catalog', true); return; } Object.assign(st, { q: $('homeQ').value, kind: '', car: '', year: '', side: '', today: false }); goSearch(); });
+    $('byCarBtn').addEventListener('click', () => { openByCar($('byCar').hidden); });
+    $('hBrand').addEventListener('change', () => { fillByCar($('hBrand').value, '', ''); });
+    $('hModel').addEventListener('change', () => { fillByCar($('hBrand').value, $('hModel').value, ''); });
+    $('byCar').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const car = $('hModel').value;
+      if (!car) { $('hErr').hidden = false; $($('hBrand').value ? 'hModel' : 'hBrand').focus(); return; }
+      setMy(car, $('hYear').value);
+      Object.assign(st, { q: '', kind: '', side: '', today: false, car: car, year: $('hYear').value });
+      goSearch();
+    });
     $('searchForm').addEventListener('submit', (e) => { e.preventDefault(); if (!$('searchQ').value.trim() && !st.car && !st.kind) { go('catalog', true); return; } st.q = $('searchQ').value; showSearch(); $('searchQ').blur(); });
     let t;
     $('searchQ').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { st.q = $('searchQ').value; showSearch(); }, 250); });
@@ -399,6 +432,7 @@
       setMy('');
       st.car = ''; st.year = ''; save();
       if ($('rCar').value === $('rCar').dataset.auto) $('rCar').value = '';
+      if (cur === 'home') showByCar();
       if (cur === 'search') showSearch();
       if (cur === 'product') showProduct($('pActs').dataset.id);
       if (cur === 'zayavka') showForm();
